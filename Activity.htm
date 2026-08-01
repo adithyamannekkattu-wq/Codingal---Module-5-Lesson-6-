@@ -1,0 +1,103 @@
+<html>
+<head>
+    <title>
+        Delivery Tracker
+    </title>
+
+    <style>
+
+        .a{
+            border:3px solid orange;
+            border-radius:8px;
+            color:blue;
+            font-size:18px;
+            margin:5px;
+            padding:3px;
+        }
+
+        button{
+            border:none;
+            border-radius:8px;
+            color:white;
+            background-color: red;
+            font-size:20px;
+        }
+
+        .container{
+            text-align:center;
+        }
+
+        h1{
+            color:blue;
+            font-size:40px;
+
+        }
+
+        body{
+            background: linear-gradient(rgba(244, 49, 5, 0.337), rgba(254, 27, 7, 0.94));
+        }
+
+    </style>
+
+</head>
+
+    <body>
+        <div class="container">
+
+        <h1>Delivery Tracker</h1><br><br><br>
+
+        <button onclick="show()">Show Order</button> <button onclick="start()">Start Delivery</button><br><br></div>
+
+        <div class="a" id="a1">JSON Text: </div><br>
+        <div class="a" id="a2">Loaded Item</div><br>
+        <div class="a" id="a3">Loaded Price</div><br>
+        <div class="a" id="a4">Status: </div><br>
+        <div class="a" id="a5">Result: </div><br>
+
+        <script>
+
+            function show(){
+                let order={item: "pizza",
+                    price: 300, 
+                    shop: "Dominos"
+                };
+
+                let jtext=JSON.stringify(order);
+
+                document.getElementById("a1").innerHTML="JSON Text: "+jtext;
+                let revert=JSON.parse(jtext);
+                document.getElementById("a2").innerHTML="Loaded Item: "+order.item
+                document.getElementById("a3").innerHTML="Loaded Price: "+order.price
+
+            };
+
+
+            async function start(){
+
+                function delay(ms){
+                    return new Promise(function(resolve){
+                        setTimeout(resolve, ms)
+                    })
+                }
+
+                await delay(1000);
+                document.getElementById("a4").innerHTML="Status: Order Recieved";
+                await delay(1000);
+                document.getElementById("a4").innerHTML="Status: Food is being prepared!";
+                document.getElementById("a4").style.backgroundColor="red";
+                await delay(3000);
+                document.getElementById("a4").innerHTML="Status: Food is on the Way!";
+                document.getElementById("a4").style.backgroundColor="red";
+                await delay(3000);
+                document.getElementById("a4").innerHTML="Status: On your Doorstep!!";
+                document.getElementById("a4").style.backgroundColor="green";
+                let decision=document.getElementById("a4").innerText;
+                document.getElementById("a5").innerHTML="Result: Successful!"
+            };
+
+        </script>
+        
+
+    </body>
+
+</html>
